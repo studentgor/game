@@ -16,7 +16,10 @@ android.permissions = INTERNET
 android.api = 33
 android.build_tools_version = 34.0.0
 android.minapi = 24
-android.ndk = 25b
+android.ndk = 27c
+android.sdk_path = /usr/local/lib/android/sdk
+android.ndk_path = /usr/local/lib/android/sdk/ndk/27.3.13750724
+
 android.archs = arm64-v8a
 android.allow_backup = True
 
