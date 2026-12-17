@@ -26,7 +26,9 @@ jobs:
       - name: Install Buildozer and Cython
         run: |
           pip install --upgrade pip
-          pip install buildozer cython==0.29.36 virtualenv
+          pip install cython==0.29.36 virtualenv
+          pip install git+https://github.com
+
 
       - name: Build APK with Buildozer
         run: |
