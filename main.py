@@ -82,20 +82,18 @@ class HexBoardWidget(Widget):
         return x, y
 
     def marker_path(self, marker_kind, marker_color):
-        side = max(MIN_CELL, min(MAX_CELL, int(round(self.cell_size))))
-        base_dir = os.path.join(os.path.dirname(__file__), "assets", "markers")
-        exact = os.path.join(base_dir, f"{marker_kind}_{marker_color}_{side}.png")
-        if os.path.exists(exact):
-            return exact
-        for delta in range(1, 25):
-            for cand in (side - delta, side + delta):
-                if MIN_CELL <= cand <= MAX_CELL:
-                    p = os.path.join(
-                        base_dir, f"{marker_kind}_{marker_color}_{cand}.png"
-                    )
-                    if os.path.exists(p):
-                        return p
-        return None
+        mapping = {
+            ("city", "purple"): "gp.jpg",
+            ("city", "green"): "gg.jpg",
+            ("fort", "purple"): "fp.jpg",
+            ("fort", "green"): "fg.jpg",
+        }
+        fname = mapping.get((marker_kind, marker_color))
+        if not fname:
+            return None
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", fname)
+        return p if os.path.exists(p) else None
+
 
     def redraw(self):
         self.canvas.clear()
