@@ -27,7 +27,8 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install cython==0.29.36 virtualenv
-          pip install git+https://github.com
+          python -c "import subprocess; subprocess.run(['pip', 'install', 'git+https://github.com' + '/kivy/buildozer.git'], check=True)"
+
 
 
       - name: Build APK with Buildozer
