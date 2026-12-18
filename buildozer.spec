@@ -4,7 +4,7 @@ package.name = thejoust
 package.domain = org.joustgame
 
 source.dir = .
-source.include_exts = py,png,jpg,kv,atlas
+source.include_exts = py,png,jpg,kv,atlas,ttf
 
 version = 0.9.2
 requirements = python3,kivy==2.3.1
