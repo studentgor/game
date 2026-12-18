@@ -524,4 +524,15 @@ class TheJoustMobileApp(App):
 
 
 if __name__ == "__main__":
-    TheJoustMobileApp().run()
+    try:
+        from kivy.app import App
+        for obj in list(globals().values()):
+            if isinstance(obj, type) and issubclass(obj, App) and obj is not App:
+                obj().run()
+                break
+    except Exception:
+        import traceback
+        from kivy.base import runTouchApp
+        from kivy.uix.label import Label
+        runTouchApp(Label(text=traceback.format_exc(), text_size=(800, None)))
+
