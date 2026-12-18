@@ -40,6 +40,18 @@ jobs:
         run: |
           sudo ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest /usr/local/lib/android/sdk/tools
           yes | buildozer -v android debug
+          
+      - name: Patch main.py for Android
+        run: |
+          python - << 'EOF'
+          import re
+          s = open("main.py", encoding="utf-8").read()
+          s = re.sub(r'^(\s*Window\.size\s*=.*)$', r'# \1', s, flags=re.M)
+          s = s.replace('"markers", ', '').replace("'markers', ", "")
+          for ext in ("gp", "gg", "fp", "fg"):
+              s = s.replace(f"{ext}.png", f"{ext}.jpg")
+          open("main.py", "w", encoding="utf-8").write(s)
+          EOF
 
 
       - name: Upload APK artifact
